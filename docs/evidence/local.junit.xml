@@ -1,0 +1,1 @@
+<testsuite name="security-quality-local" tests="4" failures="0" errors="0"><testcase name="Semgrep" classname="Evidence" /><testcase name="Gitleaks" classname="Evidence" /><testcase name="ZAP" classname="Evidence" /><testcase name="Policy" classname="Decision" /></testsuite>

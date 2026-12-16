@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Release review · Security quality gates</title>
+<style>
+:root{--ink:#15253c;--gray:#57677b;--paper:#f3f6fa;--line:#dce4ed;--teal:#006b60;--red:#b72d45;--gold:#88500a;--blue:#2c5bbb}
+*{box-sizing:border-box}body{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--paper);color:var(--ink);margin:0}header{background:#14253c;color:white}.wrap{max-width:1190px;padding:0 28px;margin:auto}.flex,.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.apart{justify-content:space-between}header .wrap{min-height:64px;padding-block:12px}header strong{font-size:16px;letter-spacing:-.2px}#scope{font-size:11px;color:#ffe3b5;background:#433d34;border:1px solid #786041;text-transform:uppercase;border-radius:5px;font-weight:700;letter-spacing:1.2px;padding:4px 10px}
+h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1px}h2{font-size:17px;letter-spacing:-.3px}h3{font-size:14px}small,.muted,footer{color:var(--gray);font-size:13px}button,select{appearance:auto;cursor:pointer;font:inherit;color:inherit;border:1px solid #cdd7e4;border-radius:7px;padding:9px 13px;background:white;min-height:40px;max-width:100%}button:hover,select:hover{border-color:var(--teal);color:var(--teal)}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #35a8d0;outline-offset:2px}#export{background:var(--ink);color:white;border:0;font-weight:bold}#export:hover{background:#2d4764}#top{margin:24px 0 19px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:21px 23px;box-shadow:0 2px 3px #10325304;min-width:0}#hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:10px;border-left:5px solid var(--tone)}.BLOCK,.high,.critical,.block{--tone:var(--red);--tint:#ffedef}.ACCEPTED,.medium,.accepted{--tone:var(--gold);--tint:#fff3dc}.PASS,.low,.review,.active{--tone:var(--teal);--tint:#def6ef}.INCOMPLETE,.info{--tone:#455675;--tint:#e9edf6}
+#hero h2{font-size:23px;color:var(--tone);letter-spacing:-.5px}#hero p{margin:4px 0 0;line-height:1.45}#metrics{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}#metrics div{border-left:1px solid var(--line);color:var(--gray);font-size:13px}#metrics b{display:block;font-size:27px;color:var(--ink);font-variant-numeric:tabular-nums}#metrics .blocked{color:var(--red)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}#chart{display:flex;gap:4px;overflow:auto;margin-top:14px;padding:5px 3px 7px;background:repeating-linear-gradient(0deg,transparent 0 34px,#e4eaf1 34px 35px)}.bar{border:0;min-width:46px;flex:1;background:none;display:flex;align-items:center;justify-content:end;flex-direction:column;font-size:12px;gap:4px;color:var(--gray);padding:2px;height:140px}.bar .fill{border-radius:5px 5px 0 0;background:var(--tone);width:min(75%,40px);opacity:.82}.bar b{color:var(--ink)}.bar span{background:white;border-radius:5px;padding:1px 7px}.bar[aria-pressed=true] span{background:var(--ink);color:white}.bar:hover .fill,.bar[aria-pressed=true] .fill{opacity:1}.legend{margin-top:9px;gap:14px;font-size:12px;color:var(--gray)}.legend span:before{content:'';display:inline-block;width:8px;height:8px;background:var(--tone);margin-right:5px;border-radius:50%}#tools{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:15px}.scan{display:grid;grid-template-columns:20px auto 22px;gap:7px;align-items:center;background:#f6f8fb;border:1px solid #e7ecf4;border-radius:8px;padding:9px 10px;font-size:13px}.scan small{display:block;font-size:12px}.scan b{text-align:right}.check{color:var(--teal);background:#dbf3ec;border-radius:50%;font-weight:bold;text-align:center}.bad{background:#ffebec;color:var(--red)}
+#details{padding:0;overflow:hidden}#toolbar{border-bottom:1px solid var(--line);padding:6px 20px;gap:0}nav{display:flex;flex-wrap:wrap;gap:15px}nav button{border:0;color:var(--gray);font-weight:600;border-radius:0;padding:12px 3px;border-bottom:3px solid transparent}nav button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}#filter{min-height:34px;font-size:13px;padding:6px 8px}
+table{border-collapse:collapse;width:100%;text-align:left}th{background:#f8fafc;text-transform:uppercase;font-size:11px;letter-spacing:.8px;font-weight:600;color:var(--gray)}th,td{padding:12px 20px;vertical-align:top;border-bottom:1px solid #e8edf4}td{font-size:13px;overflow-wrap:anywhere}tr:last-child td{border-bottom:none}.pill{border-radius:5px;display:inline-block;background:var(--tint);color:var(--tone);padding:3px 9px;font-weight:bold;font-size:12px;text-transform:capitalize}summary{cursor:pointer;font-weight:600;color:#264674}details[open] summary{margin-bottom:7px}.inset{padding:18px 21px;border-bottom:1px solid var(--line)}.inset:last-child{border:none}.inset p{margin:5px 0}code{overflow-wrap:anywhere;font:12px/1.6 ui-monospace,Menlo,monospace;color:#52677f}.empty{padding:34px;text-align:center;color:var(--gray)}footer{padding:17px 0 30px}footer span{overflow-wrap:anywhere}#notice{margin-top:9px}#list{overflow:auto}details code{display:block;max-width:330px}
+@media(max-width:950px){.pair,#hero{grid-template-columns:1fr}#metrics{margin-top:8px}#metrics div:first-child{border:0}#top{gap:13px}.card{padding:17px}}
+@media(max-width:700px){.wrap{padding:0 14px}.card{padding:14px}#top{margin:14px 0}h1{font-size:25px}#hero h2{font-size:20px}header .wrap{gap:6px}.tools{gap:7px}#metrics b{font-size:22px}#metrics div{font-size:11px}#tools{grid-template-columns:1fr}nav{gap:7px}nav button{font-size:12px;padding:8px 1px}#toolbar{padding:7px 12px;gap:5px}thead{display:none}tr{display:block;border-bottom:1px solid var(--line);padding:10px 14px}td{display:grid;grid-template-columns:85px 1fr;gap:7px;align-items:start;border:0;padding:4px 0;justify-items:start}td:before{content:attr(data-label);color:var(--gray);font-size:12px}details{min-width:0;max-width:100%}.bar{min-width:36px}#scope{font-size:10px}.legend{gap:9px}button,select{font-size:13px;padding:8px}.inset{padding:14px}}
+</style></head>
+<body><header><div class="wrap flex apart"><div class="flex"><svg width="26" height="30" viewBox="0 0 24 26" aria-hidden="true"><path fill="#56e0bf" d="M12 0L23 4v7q0 9-11 15Q1 20 1 11V4Z"/><path fill="none" stroke="#14253c" stroke-width="2.6" d="M6 12l4 4 8-8"/></svg><strong>Security quality gates</strong></div><span id="scope"></span></div></header>
+<main class="wrap">
+<div class="flex apart" id="top"><div><h1>Release review</h1><div class="muted" id="meta"></div></div><div class="tools"><select id="runs" aria-label="Choose run"></select><button id="export">↓ &nbsp; Export JSON</button></div></div>
+<section class="card" id="hero" aria-live="polite"></section>
+<div class="pair">
+<section class="card"><div class="flex apart"><h2>Findings by run</h2><small id="range"></small></div>
+<div id="chart" aria-label="Select a run to inspect"></div>
+<div class="legend flex"><span class="BLOCK">Blocked</span><span class="ACCEPTED">Exception</span><span class="INCOMPLETE">Incomplete</span><span class="PASS">Passed</span></div></section>
+<section class="card"><div class="flex apart"><h2>Scanner coverage</h2><small id="coverage"></small></div><div id="tools"></div></section>
+</div>
+<section class="card" id="details"><div class="flex apart" id="toolbar"><nav aria-label="Report sections"></nav><select id="filter" aria-label="Filter findings"><option value="">All actions</option><option value="block">Blocking</option><option value="accepted">Accepted</option><option value="review">Review</option></select></div><div id="list"></div></section>
+<footer><div id="foot"></div><p id="notice">Counts include accepted findings. A complete scanner report can still contain findings.</p></footer></main>
+<script id="data" type="application/json">[{"changes":{"new":[],"persistent":[],"resolved":[],"verified":false},"checks":[{"category":"Static analysis","count":0,"finished":"2026-12-16T09:02:00+00:00","name":"Semgrep","sha256":"bda4bc5f40c590051ea4993fb24fcc6eaee98bf48e6cf04d843dbd3ff2d0cb93","status":"complete","tool":"semgrep"},{"category":"Secrets","count":0,"finished":"2026-12-16T09:02:01+00:00","name":"Gitleaks","sha256":"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570","status":"complete","tool":"gitleaks"},{"category":"Passive HTTP","count":0,"finished":"2026-12-16T09:02:14+00:00","name":"ZAP","sha256":"f6c3d11e9e3f6320d8592e237bc8b3beac73748f5c49bd35887f7ed14b9fc856","status":"complete","tool":"zap"}],"counts":{"critical":0,"high":0,"info":0,"low":0,"medium":0},"eligible":false,"errors":[],"exceptions":[],"findings":[],"max_medium":2,"observed":"2026-12-16T09:02:14+00:00","policy_sha256":"2fc89d60fa0c2930ab953a3f14543d23587cab377196809630880f999faade97","previous_sha256":"0000000000000000000000000000000000000000000000000000000000000000","reasons":[],"revision":"a51e82382b223148db12082fb385a38f76bf1a688d0428a569ced36b2e188c18","run":1,"scope":"local","verdict":"PASS","audit_sha256":"7a81a3996f72ebda2abafd3a6580882bd08a5818cba605d5ad7cde1366fef60f"},{"scope":"local","revision":"a51e82382b223148db12082fb385a38f76bf1a688d0428a569ced36b2e188c18","observed":"2026-12-16T09:08:18+00:00","verdict":"PASS","eligible":false,"errors":[],"reasons":[],"policy_sha256":"2fc89d60fa0c2930ab953a3f14543d23587cab377196809630880f999faade97","max_medium":2,"checks":[{"tool":"semgrep","name":"Semgrep","category":"Static analysis","status":"complete","count":0,"sha256":"cc92d82d473d9c5b572098921b15d9fcf4c9ad8d72d61cc8e3faab26c09eb373","finished":"2026-12-16T09:06:46+00:00"},{"tool":"gitleaks","name":"Gitleaks","category":"Secrets","status":"complete","count":0,"sha256":"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570","finished":"2026-12-16T09:06:47+00:00"},{"tool":"zap","name":"ZAP","category":"Passive HTTP","status":"complete","count":0,"sha256":"631f6be296239a82da776e8d370a7d5d74f86cdda485cbce0899c0e7734e0eb5","finished":"2026-12-16T09:08:18+00:00"}],"findings":[],"exceptions":[],"counts":{"critical":0,"high":0,"medium":0,"low":0,"info":0},"changes":{"new":[],"persistent":[],"resolved":[],"verified":true},"run":2,"previous_sha256":"7a81a3996f72ebda2abafd3a6580882bd08a5818cba605d5ad7cde1366fef60f","audit_sha256":"7b7be10b8f53a521d91e8003e4aac44a92f481d815af448689efd4ae1940ccd1"}]</script>
+<script>
+'use strict';
+const runs=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const states={BLOCK:'Release blocked',PASS:'Checks passed',INCOMPLETE:'Evidence incomplete',ACCEPTED:'Passed with exception'};
+const guidance={codeql:'Review the rule at the flagged location. Update the source and rerun CodeQL.',semgrep:'Compare the code with the local rule. Run Semgrep after the change.',trivy:'Review the affected package and rebuild the image with the approved update.',gitleaks:'Privately investigate the match. Revoke any exposed credential and verify the source is clean.',zap:'Check response headers on the sample route and repeat the passive checks.','dependency-check':'Review the dependency inventory, update the affected artifact and rescan.'};
+const stamp=s=>esc(s.slice(0,16).replace('T',' '))+' UTC';
+const empty=s=>'<p class="empty">'+esc(s)+'</p>';
+const badge=s=>'<span class="pill '+esc(s)+'">'+esc(s)+'</span>';
+const labels=['Findings','Exceptions','Resolved','Evidence'];
+const max=Math.max(1,...runs.map(r=>r.findings.length));
+let index=runs.length-1,tab=0;
+$('runs').innerHTML=runs.map((r,i)=>'<option value="'+i+'">#'+esc(r.run)+' · '+esc(r.label||r.verdict)+'</option>').reverse().join('');
+$('runs').onchange=e=>choose(Number(e.target.value));
+$('filter').onchange=content;
+$('export').onclick=()=>{
+ const r=runs[index],a=document.createElement('a');
+ a.download='decision-'+r.scope+'-'+r.run+'.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+function choose(i){
+ index=i;$('runs').value=String(i);$('filter').value='';
+ const r=runs[i],fs=r.findings,delta=r.changes;
+ $('scope').textContent={demo:'Simulation · sample data',local:'Local checks · partial scope',release:'CI · release decision'}[r.scope];
+ $('meta').textContent='Run #'+r.run+'  ·  '+stamp(r.observed)+'  ·  '+r.revision.slice(0,10);
+ const message=r.errors.concat(r.reasons).join('. ') || (r.verdict==='ACCEPTED'?'A valid exception covers part of the remaining risk':'All required checks for this scope are within policy');
+ $('hero').className='card '+r.verdict;
+ $('hero').innerHTML='<div><h2>'+states[r.verdict]+'</h2><p>'+esc(message)+'.</p></div><div id="metrics">'+
+ [['Findings',fs.length],['Blocking',fs.filter(f=>f.action==='block').length],['Accepted',fs.filter(f=>f.action==='accepted').length],['Resolved',delta.verified?delta.resolved.length:'—']].map(([k,v])=>'<div><b class="'+(k==='Blocking'&&v?'blocked':'')+'">'+v+'</b>'+k+'</div>').join('')+'</div>';
+ $('range').textContent=runs.length+' available';
+ $('chart').innerHTML=runs.map((v,j)=>'<button class="bar '+v.verdict+'" aria-pressed="'+(j===i)+'" title="'+esc(v.label||v.verdict)+'" aria-label="Run '+v.run+', '+v.verdict+', '+v.findings.length+' findings"><b>'+v.findings.length+'</b><i class="fill" style="height:'+Math.max(3,83*v.findings.length/max)+'px"></i><span>#'+v.run+'</span></button>').join('');
+ Array.from($('chart').children).forEach((el,j)=>el.onclick=()=>{choose(j);$('chart').children[j].focus({preventScroll:true});});
+ $('chart').scrollLeft=Math.max(0,$('chart').children[i].offsetLeft-$('chart').offsetLeft-$('chart').clientWidth+85);
+ $('coverage').textContent=r.checks.filter(t=>t.status==='complete').length+' of '+r.checks.length+' complete';
+ $('tools').innerHTML=r.checks.map(t=>'<div class="scan"><span class="check '+(t.status==='complete'?'">✓':'bad">!')+'</span><div><strong>'+esc(t.name)+'</strong><small>'+esc(t.category)+'</small></div><b>'+(t.count??'—')+'</b></div>').join('');
+ $('foot').textContent=(r.scope==='release'?(r.eligible?'Eligible for release':'Ineligible for release'):'This run cannot authorize a release')+'  ·  Medium finding limit '+r.max_medium+'  ·  Audit '+r.audit_sha256.slice(0,12);
+ content();
+}
+function table(cols,rows){
+ return '<table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(cells=>'<tr>'+cells.map((c,i)=>'<td data-label="'+cols[i]+'">'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function content(){
+ const r=runs[index],delta=r.changes,filter=$('filter').value;
+ const tool=id=>esc(r.checks.find(s=>s.tool===id)?.name||id);
+ const counts=[r.findings.length,r.exceptions.length,delta.verified?delta.resolved.length:'—',r.checks.length];
+ const nav=document.querySelector('nav');
+ nav.innerHTML=labels.map((l,j)=>'<button aria-pressed="'+(j===tab)+'">'+l+' '+counts[j]+'</button>').join('');
+ Array.from(nav.children).forEach((el,j)=>el.onclick=()=>{tab=j;content();nav.children[j].focus({preventScroll:true});});
+ $('filter').hidden=tab!==0;
+ let output='';
+ if(tab===0){
+ const rows=r.findings.filter(f=>!filter||filter===f.action);
+ output=rows.length?table(['Severity','Rule & guidance','Scanner','Component','Change','Action'],rows.map(f=>[
+ badge(f.severity),'<details><summary>'+esc(f.rule)+'</summary>'+esc(guidance[f.scanner])+'<code>'+esc(f.fingerprint)+'</code></details>',
+ tool(f.scanner),esc(f.component)+(f.line?' · L'+f.line:''),esc(f.change),badge(f.action)+(f.ticket?' '+esc(f.ticket):'')])):empty(filter?'No findings match this action.':r.errors.length?'No findings were reported. Evidence is incomplete.':'No findings in the selected scope.');
+ }else if(tab===1){
+ output=r.exceptions.map(e=>'<article class="inset"><h3>'+esc(e.ticket)+' · '+esc(e.status)+'</h3><p>'+esc(e.reason)+'</p><p>Owned by '+esc(e.owner)+' · Reviewed by '+esc(e.approver)+'</p><p>'+stamp(e.approved_at)+' to '+stamp(e.expires_at)+'</p><code>'+esc(e.fingerprint)+'</code></article>').join('')||empty('No exceptions configured for this run.');
+ }else if(tab===2){
+ output=delta.verified?(delta.resolved.length?table(['Previous severity','Rule','Scanner','Fingerprint'],delta.resolved.map(f=>[badge(f.severity),esc(f.rule),tool(f.scanner),'<code>'+esc(f.fingerprint)+'</code>'])):empty('No findings disappeared since the previous complete run.')):empty('A comparison needs two complete runs in the same scope.');
+ }else{
+ output='<div class="inset"><h3>Audit record · SHA-256</h3>'+[['Revision',r.revision],['Policy',r.policy_sha256],['Previous record',r.previous_sha256],['This record',r.audit_sha256]].map(([k,v])=>'<p>'+k+' &nbsp; <code>'+esc(v||'unavailable')+'</code></p>').join('')+'</div>'+r.checks.map(t=>'<div class="inset"><h3>'+esc(t.name)+' · '+esc(t.status)+'</h3>'+(t.sha256?stamp(t.finished)+'<br><code>'+esc(t.sha256)+'</code>':esc(t.reason))+'</div>').join('');
+ }
+ $('list').innerHTML=output;
+}
+choose(index);
+</script></body></html>

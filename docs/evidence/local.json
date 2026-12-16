@@ -1,0 +1,58 @@
+{
+  "scope": "local",
+  "revision": "a51e82382b223148db12082fb385a38f76bf1a688d0428a569ced36b2e188c18",
+  "observed": "2026-12-16T09:08:18+00:00",
+  "verdict": "PASS",
+  "eligible": false,
+  "errors": [],
+  "reasons": [],
+  "policy_sha256": "2fc89d60fa0c2930ab953a3f14543d23587cab377196809630880f999faade97",
+  "max_medium": 2,
+  "checks": [
+    {
+      "tool": "semgrep",
+      "name": "Semgrep",
+      "category": "Static analysis",
+      "status": "complete",
+      "count": 0,
+      "sha256": "cc92d82d473d9c5b572098921b15d9fcf4c9ad8d72d61cc8e3faab26c09eb373",
+      "finished": "2026-12-16T09:06:46+00:00"
+    },
+    {
+      "tool": "gitleaks",
+      "name": "Gitleaks",
+      "category": "Secrets",
+      "status": "complete",
+      "count": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "finished": "2026-12-16T09:06:47+00:00"
+    },
+    {
+      "tool": "zap",
+      "name": "ZAP",
+      "category": "Passive HTTP",
+      "status": "complete",
+      "count": 0,
+      "sha256": "631f6be296239a82da776e8d370a7d5d74f86cdda485cbce0899c0e7734e0eb5",
+      "finished": "2026-12-16T09:08:18+00:00"
+    }
+  ],
+  "findings": [],
+  "exceptions": [],
+  "counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 0
+  },
+  "changes": {
+    "new": [],
+    "persistent": [],
+    "resolved": [],
+    "verified": true
+  },
+  "run": 2,
+  "previous_sha256": "7a81a3996f72ebda2abafd3a6580882bd08a5818cba605d5ad7cde1366fef60f",
+  "audit_sha256": "7b7be10b8f53a521d91e8003e4aac44a92f481d815af448689efd4ae1940ccd1"
+}

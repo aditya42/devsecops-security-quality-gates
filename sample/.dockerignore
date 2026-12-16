@@ -1,0 +1,5 @@
+**
+!target
+!target/sample.jar
+!target/dependency
+!target/dependency/*.jar

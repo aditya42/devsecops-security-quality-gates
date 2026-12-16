@@ -1,0 +1,18 @@
+rules:
+  - id: avoid-request-header-logging
+    languages: [java]
+    severity: ERROR
+    message: Keep raw HTTP headers out of the sample logs.
+    pattern-either:
+      - pattern: System.out.println($REQ.getRequestHeaders())
+      - pattern: System.err.println($REQ.getRequestHeaders())
+  - id: discourage-debug-output
+    languages: [java]
+    severity: WARNING
+    message: Use structured application logging.
+    pattern: System.out.println(...)
+  - id: require-constrained-cors
+    languages: [java]
+    severity: ERROR
+    message: Restrict shared origins.
+    pattern: $H.set("Access-Control-Allow-Origin", "*")

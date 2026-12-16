@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "max_medium": 2,
+  "max_exception_days": 14,
+  "max_evidence_minutes": 90,
+  "approvers": ["security-reviewer"],
+  "exceptions": []
+}
