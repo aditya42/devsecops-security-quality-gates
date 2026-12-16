@@ -1,0 +1,14 @@
+build/
+sample/target/
+__pycache__/
+*.py[cod]
+*.log
+.venv/
+.env
+.DS_Store
+.idea/
+.vscode/
+*.sqlite3*
+*.sarif
+
+!docs/evidence/local.sarif
