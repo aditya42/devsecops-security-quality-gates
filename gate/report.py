@@ -42,6 +42,19 @@ def junit(result):
 def write_reports(runs, output):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
+    # Keep unredacted governance records in the private history only.
+    if runs[-1]["scope"] == "release":
+        from copy import deepcopy
+        from .adapters import digest
+        runs = deepcopy(runs)
+        for row in runs:
+            for grant in row["exceptions"]:
+                for field in ("owner", "approver", "ticket"):
+                    grant[field] = "ref-" + digest(grant[field].encode())[:16]
+                grant["reason"] = "Restricted to authorized reviewers"
+            for finding in row["findings"]:
+                if "ticket" in finding:
+                    finding["ticket"] = "ref-" + digest(finding["ticket"].encode())[:16]
     data = runs[-1]
     page = Path(__file__).with_name("dashboard.html").read_text(encoding="utf-8")
     blob = json.dumps(runs[-40:], ensure_ascii=True, allow_nan=False, separators=(",", ":"))

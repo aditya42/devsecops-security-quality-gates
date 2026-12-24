@@ -19,6 +19,35 @@ jobs:
         with:
           python-version: "3.12"
       - run: make verify
+      - uses: actions/checkout@v5
+        with:
+          repository: aditya42/synthetic-test-data-generator
+          ref: 83d72c63e50339d833398ec2f06e12ead7c38e80
+          persist-credentials: false
+          path: bank-source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Reconcile isolated banking fixtures
+        working-directory: bank-source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "83d72c63e50339d833398ec2f06e12ead7c38e80"
+          npm ci --ignore-scripts
+          npm run build:core
+          npm run build -w @stdg/api
+          trap 'node scripts/bank.mjs cleanup ci' EXIT
+          node scripts/bank.mjs provision ci
+          node scripts/bank.mjs verify ci
+          mkdir -p ../build/banking
+          cp .bank-lab/ci/evidence.json ../build/banking/bank.json
+      - name: Ensure banking evidence cannot promote simulated scans
+        run: python -m scripts.banking_check demo 83d72c63e50339d833398ec2f06e12ead7c38e80 "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: banking-governance-demo
+          path: build/banking/public/banking.json
+          if-no-files-found: error
       - name: Publish clearly labeled examples
         uses: actions/upload-artifact@v4
         with:
@@ -78,6 +107,38 @@ jobs:
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: python3 -m gate release --codeql "$RUNNER_TEMP/codeql"
+      - uses: actions/checkout@v5
+        with:
+          repository: aditya42/synthetic-test-data-generator
+          ref: 83d72c63e50339d833398ec2f06e12ead7c38e80
+          persist-credentials: false
+          path: bank-source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Reconcile isolated banking fixtures
+        working-directory: bank-source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "83d72c63e50339d833398ec2f06e12ead7c38e80"
+          npm ci --ignore-scripts
+          npm run build:core
+          npm run build -w @stdg/api
+          trap 'node scripts/bank.mjs cleanup ci' EXIT
+          node scripts/bank.mjs provision ci
+          node scripts/bank.mjs verify ci
+          mkdir -p ../build/banking
+          cp .bank-lab/ci/evidence.json ../build/banking/bank.json
+      - name: Evaluate banking release policy
+        env:
+          BANK_REVIEW_SNAPSHOT: ${{ secrets.BANK_REVIEW_SNAPSHOT }}
+        run: python -m scripts.banking_check release 83d72c63e50339d833398ec2f06e12ead7c38e80 "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.gate.outcome == 'success'
+        with:
+          name: banking-decision
+          path: build/banking/public/banking.json
+          if-no-files-found: error
       - if: always() && steps.gate.outcome != 'skipped'
         uses: actions/upload-artifact@v4
         with:

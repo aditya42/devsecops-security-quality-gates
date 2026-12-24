@@ -4,6 +4,12 @@
 
 An incomplete run blocks release eligibility and leaves the last complete comparison intact. A reviewer can see which scanner failed, what changed since the previous complete run and why the gate reached its decision.
 
+## Banking governance
+
+[Banking operations guide](docs/banking.md) · [Synthetic banking generator](https://github.com/aditya42/synthetic-test-data-generator/tree/83d72c63e50339d833398ec2f06e12ead7c38e80)
+
+The workflow generates and reconciles two isolated databases at a pinned revision, removes their rows and compares aggregate evidence to a reviewed baseline. PRs prove a simulated security result cannot authorize release. On main the banking gate additionally requires an eligible scanner decision for the same commit and matching, independent approval history for any active exception. Require the complete release job before deploying.
+
 ## Try the portfolio demo
 
 Clone the repository or download and extract it. Open [docs/demo.html](docs/demo.html) locally in a browser, or regenerate it with Python 3.11+ and Make. The demo and its tests use only the Python standard library.
